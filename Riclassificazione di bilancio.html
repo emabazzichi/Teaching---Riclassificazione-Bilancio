@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riclassificazione di bilancio</title>
+<meta name="claude:search" content="Schemi interattivi per passare dal bilancio civilistico a quello riclassificato: stato patrimoniale con criterio finanziario, conto economico a valore aggiunto e a costo del venduto. Si clicca una voce e le frecce mostrano dove va, con una nota che spiega come trattarla. Guida di studio di ragioneria e analisi di bilancio, con l'elenco completo delle note.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#101418;--mut:#5b6470;--line:#d9dde2;--soft:#f3f4f6;--src:#f3f4f6;--srcE:#9aa3ae;--dst:#eef2ff;--dstE:#4f5fbf;--sub:#101418;--subT:#ffffff;--main:#0f7a55;--part:#b0690a;--yel:#ffd84a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101418;--ink:#eef0f3;--mut:#9aa3ae;--line:#2c333c;--soft:#181d23;--src:#1a1f26;--srcE:#4a535e;--dst:#161c2e;--dstE:#8f9cf0;--sub:#eef0f3;--subT:#101418;--main:#3fcf98;--part:#f0a640}}
+:root[data-theme=dark]{--bg:#101418;--ink:#eef0f3;--mut:#9aa3ae;--line:#2c333c;--soft:#181d23;--src:#1a1f26;--srcE:#4a535e;--dst:#161c2e;--dstE:#8f9cf0;--sub:#eef0f3;--subT:#101418;--main:#3fcf98;--part:#f0a640}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 8px}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;color:var(--mut);max-width:68ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+</style>
+<div class="wrap">
+<header>
+<h1>Dal bilancio civilistico al riclassificato</h1>
+<p>Clicca una voce, nel civilistico o nel riclassificato: le frecce mostrano dove va e la nota spiega come trattarla. Sotto ogni schema trovi tutte le note in un unico elenco.</p>
+<nav id="tabs">
+<a href="#sp">Stato patrimoniale</a>
+<a href="#ce-valore-aggiunto">CE a valore aggiunto</a>
+<a href="#ce-costo-del-venduto">CE a ricavi e costo del venduto</a>
+</nav>
+</header>
+</div>
+
+<style>
+main{padding:18px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig text{fill:var(--ink);font-family:Manrope,system-ui,sans-serif}
+.fig .h{font-weight:700;font-size:14px}
+.fig .m{fill:var(--mut);font-size:12px}
+.fig .g{fill:var(--mut);font-size:12px;font-weight:600}
+.bx{cursor:pointer}
+.bx rect{stroke-width:.8}
+.bx.s rect{fill:var(--src);stroke:var(--srcE)}
+.bx.d rect{fill:var(--dst);stroke:var(--dstE)}
+.bx.d text{font-weight:600}
+.bx.t rect{fill:var(--sub);stroke:var(--sub)}
+.bx.t text{fill:var(--subT);font-weight:700}
+.bx text{font-size:12px}
+.bx:hover rect{stroke-width:1.6}
+.bx.sel rect{stroke:var(--yel);stroke-width:3}
+.fig .mc{fill:var(--soft);stroke:var(--line)}
+.fig .mt{font-size:13px;font-weight:700}
+.bx.mcb rect{fill:var(--soft);stroke:var(--line)}
+.fig .brk{fill:none;stroke:var(--ink);stroke-width:1.2}
+.bx.side{cursor:pointer}
+.bx.side.sel text{fill:var(--part)}
+.bx.mcb:hover rect{stroke:var(--srcE)}
+.bx.mcb.sel rect{stroke:var(--yel);stroke-width:3}
+.ar{fill:none;stroke:var(--srcE);stroke-width:1;opacity:.45;transition:opacity .2s}
+.ar.p{stroke-dasharray:4 3}
+.ar.hm{stroke:var(--main);stroke-width:2.2;opacity:1}
+.ar.hp{stroke:var(--part);stroke-width:2.2;opacity:1}
+.ar.dim{opacity:.07}
+aside{position:sticky;top:16px}
+@media(max-width:900px){aside{position:static}}
+.card{background:var(--soft);border-radius:14px;padding:18px 20px}
+.card .k{font-size:13px;color:var(--mut);margin:0 0 4px}
+.card h2{font-size:20px;line-height:1.2;margin:0 0 10px}
+.card p{margin:0;white-space:pre-line}
+.dest{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.dest li{font-size:14px;display:flex;gap:8px;align-items:center}
+.sw{flex:none;width:22px;height:0;border-top:3px solid var(--main)}
+.sw.p{border-top-style:dashed;border-color:var(--part)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.lg span{display:flex;gap:8px;align-items:center}
+.hint{display:none;font-size:14px;color:var(--mut);margin:0 0 6px}
+@media(max-width:700px){.hint{display:block}}
+.howto{font-size:14px;color:var(--mut);margin:16px 0 0}
+</style>
+<main class="wrap">
+<div id="nojs" style="border:2px solid #b0690a;border-radius:14px;padding:16px 18px;margin:18px 0;background:#fff7e6;color:#4a2c00;font-size:16px;line-height:1.5">
+<b>Gli schemi non si sono caricati.</b><br>
+Il file è aperto in un'anteprima (WhatsApp, Mail, app File…) che mostra la pagina ma non esegue gli schemi interattivi.
+Aprilo con un browser: su Android scegli Chrome; su iPhone o iPad la strada più semplice è aprire il link online della pagina invece del file.
+</div>
+
+<div class="grid">
+<p class="hint">Scorri lo schema di lato per vedere tutte le colonne.</p>
+<div class="fig scroll"><svg id="sv" role="img" aria-label="Schema di riclassificazione"></svg></div>
+<aside>
+<div class="card" id="card" aria-live="polite"></div>
+<div class="lg"><span><i class="sw"></i>Voce intera o destinazione principale</span><span><i class="sw p"></i>Quota parziale o caso particolare</span></div>
+<p class="howto" id="howto"></p>
+</aside>
+</div>
+</main>
+
+<style>
+.notes{border-top:1px solid var(--line);padding:28px 0 56px}
+.notes h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+.notes>p{margin:0 0 18px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.cols h3{font-size:16px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.cols dl{margin:0}
+.cols .gn{margin:0 0 4px;font-size:15px;color:var(--mut)}
+.cols dt{font-weight:700;font-size:15px;margin:14px 0 2px}
+.cols dd{margin:0;font-size:15px;color:var(--ink);white-space:pre-line}
+.cols dd small{white-space:normal}
+.cols dd small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Manrope,system-ui,sans-serif;cursor:pointer;margin:0 0 18px}
+</style>
+<section class="notes wrap">
+<h2 id="ntitle">Tutte le note</h2>
+<p id="nsub"></p>
+<button class="copy" id="copy" type="button">Copia le note come testo</button>
+<div class="cols" id="cols"></div>
+</section>
+
+<script>
+{
+/* =====================================================================
+   DATI DEGLI SCHEMI: per modificare la pagina basta cambiare questa parte.
+   Ogni schema (sp, va, cdv) ha:
+   L = voci del civilistico (a sinistra / in alto)
+   R = voci del riclassificato (a destra / in basso)
+   K = collegamenti [voce di partenza, voce di arrivo, 0 = principale / 1 = quota]
+   Ogni voce: {id:'codice', t:'nome visibile', n:'nota/didascalia'}
+   {g:'...'} = intestazione di colonna o gruppo; {m:'...'} = macroclasse
+   (riquadro che contiene le voci che la seguono, fino alla macroclasse
+   successiva o a una riga {fine:1}); {s:1} = riga di subtotale.
+   Per rinominare una voce cambia solo t; per spostarla cambia K.
+   Negli schemi di CE le note delle voci civilistiche sono nell'elenco N.
+   ===================================================================== */
+const S={
+sp:{
+title:'Stato patrimoniale',sub:'Dal civilistico (art. 2424 c.c.) al riclassificato con criterio finanziario',
+howto:'Riclassificato secondo la liquidità degli impieghi e l\'esigibilità delle fonti, con il limite dei 12 mesi. Controllo finale: totale impieghi = totale fonti.',
+lTitle:'Civilistico (art. 2424 c.c.)',rTitle:'Riclassificato (criterio finanziario)',
+L:[
+{g:'Attivo'},
+{m:'A) Crediti verso soci'},
+{id:'a0s',t:'Azionisti c/sottoscrizione',n:'È la parte dei crediti verso soci non ancora richiamata dalla società. Nel riclassificato va tra le disponibilità finanziarie (liquidità differite).'},
+{id:'a0r',t:'Azionisti c/versamenti richiamati',n:'È la parte dei crediti verso soci già richiamata: i soci devono versarla a breve. Nel riclassificato va tra le liquidità immediate (disp. liquide).'},
+{m:'B) Immobilizzazioni'},
+{id:'a1',t:'B.I) Immobilizzazioni immateriali',n:'Vanno al netto degli ammortamenti (nel civilistico sono già esposte al netto). Alcuni analisti, per prudenza, le sottraggono dal patrimonio netto, perché il loro valore di realizzo è incerto.'},
+{id:'a2',t:'B.II) Immobilizzazioni materiali',n:'Vanno al netto dei fondi ammortamento. Gli acconti a fornitori per immobilizzazioni restano qui.'},
+{id:'a3',t:'B.III) Immobilizzazioni finanziarie',n:'Partecipazioni, titoli e crediti immobilizzati. La quota dei crediti immobilizzati esigibile entro 12 mesi passa tra le liquidità differite (disp. finanziarie).'},
+{m:'C) Attivo circolante'},
+{id:'a4',t:'C.I) Rimanenze',n:'Vanno tra le rimanenze dell\'attivo corrente. La parte che non si trasformerà in denaro entro 12 mesi (scorte di sicurezza, prodotti di difficile vendita, materie di difficile utilizzo) va invece tra le immobilizzazioni materiali.'},
+{id:'a5',t:'C.II) Crediti',n:'I crediti esigibili entro 12 mesi sono liquidità differite (disp. finanziarie). La quota esigibile oltre 12 mesi, indicata separatamente nello schema, va nell\'attivo immobilizzato.'},
+{id:'a6',t:'C.III) Attività fin. non immobilizzate',n:'Di norma sono liquidità differite (disp. finanziarie). I titoli quotati e prontamente liquidabili possono andare tra le liquidità immediate (disp. liquide).'},
+{id:'a7',t:'C.IV) Disponibilità liquide',n:'Depositi bancari e postali, assegni, denaro in cassa: sono liquidità immediate (disp. liquide).'},
+{m:'D) Ratei e risconti'},
+{id:'a8',t:'Ratei e risconti attivi',n:'I ratei attivi e la quota dei risconti attivi entro 12 mesi sono liquidità differite (disp. finanziarie). Il risconto pluriennale relativo al maxicanone di leasing va nell\'attivo immobilizzato, tra le immobilizzazioni finanziarie.'},
+{g:'Passivo'},
+{m:'A) Patrimonio netto',id:'pA',n:'Tutte le sottovoci del patrimonio netto confluiscono insieme nel patrimonio netto del riclassificato. Con il riparto dell\'utile, la parte destinata ai soci (azionisti c/dividendi) va invece nei debiti a breve; la riserva negativa per azioni proprie riduce il patrimonio netto.'},
+{id:'p0a',grp:'pA',t:'A.I) Capitale',n:'Il capitale sociale sottoscritto va nel patrimonio netto. La parte non ancora versata è già riclassificata nell\'attivo (azionisti c/sottoscrizione e c/versamenti richiamati).'},
+{id:'p0b',grp:'pA',t:'A.II) Riserva da sovrapprezzo azioni',n:'Va nel patrimonio netto.'},
+{id:'p0c',grp:'pA',t:'A.III) Riserve di rivalutazione',n:'Vanno nel patrimonio netto.'},
+{id:'p0d',grp:'pA',t:'A.IV) Riserva legale',n:'Va nel patrimonio netto. Con il riparto dell\'utile si somma l\'accantonamento deciso (almeno il 5% dell\'utile, finché la riserva non raggiunge un quinto del capitale).'},
+{id:'p0e',grp:'pA',t:'A.V) Riserve statutarie',n:'Vanno nel patrimonio netto. Con il riparto si sommano gli accantonamenti previsti dallo statuto.'},
+{id:'p0f',grp:'pA',t:'A.VI) Altre riserve',n:'Vanno nel patrimonio netto. Con il riparto si sommano gli eventuali accantonamenti decisi dall\'assemblea (per esempio a riserva straordinaria).'},
+{id:'p0g',grp:'pA',t:'A.VII) Riserva copertura flussi finanziari',n:'Riserva per operazioni di copertura dei flussi finanziari attesi: va nel patrimonio netto, con il suo segno (può essere positiva o negativa).'},
+{id:'p0h',grp:'pA',t:'A.VIII) Utili (perdite) portati a nuovo',n:'Vanno nel patrimonio netto: gli utili lo aumentano, le perdite lo riducono. Con il riparto si somma l\'utile dell\'esercizio rinviato a nuovo.'},
+{id:'p0i',grp:'pA',t:'A.IX) Utile (perdita) dell\'esercizio',n:'Senza riparto resta tutto nel patrimonio netto. Con il riparto si divide: la parte destinata ai soci (azionisti c/dividendi) va tra le passività correnti (debiti a breve); gli accantonamenti a riserva e l\'utile a nuovo restano nel patrimonio netto, sommati alle rispettive voci. Una perdita riduce il patrimonio netto.'},
+{id:'p0j',grp:'pA',t:'A.X) Riserva negativa azioni proprie',n:'Riserva negativa per azioni proprie in portafoglio: ha già segno negativo e riduce il patrimonio netto.'},
+{fine:1},
+{id:'p1',t:'B) Fondi per rischi e oneri',n:'Di solito sono passività consolidate (debiti a medio/lungo). La quota che si prevede di usare entro 12 mesi va tra le passività correnti (debiti a breve).'},
+{id:'p2',t:'C) Debiti per TFR',n:'Sono passività consolidate (debiti a medio/lungo). La quota che si stima di liquidare entro l\'anno (dimissioni o pensionamenti previsti, anticipi) va tra le passività correnti (debiti a breve).'},
+{id:'p3',t:'D) Debiti',n:'Si dividono per scadenza. I debiti entro 12 mesi (fornitori, tributari, ecc.) sono passività correnti (debiti a breve), quelli oltre 12 mesi sono passività consolidate (debiti a medio/lungo). Attenzione: dei debiti a lungo (mutui, obbligazioni, debiti v/fornitori a lungo, ecc.) la quota da rimborsare entro i 12 mesi successivi va nei debiti a breve.'},
+{id:'p4',t:'E) Ratei e risconti passivi',n:'I ratei passivi e i risconti passivi a breve sono passività correnti (debiti a breve). La quota a lungo è quella del risconto relativo al contributo in conto impianti, che va tra le passività consolidate (debiti a medio/lungo).'}
+],
+R:[
+{g:'Impieghi'},
+{m:'Attivo immobilizzato'},
+{id:'imm_immat',t:'Immobilizzazioni immateriali',n:'Attivo immobilizzato: brevetti, marchi, avviamento e simili, al netto degli ammortamenti.'},
+{id:'imm_mat',t:'Immobilizzazioni materiali',n:'Attivo immobilizzato: terreni, fabbricati, impianti e macchinari, al netto dei fondi; in più le rimanenze che non si realizzano entro 12 mesi (scorte di sicurezza, prodotti di difficile vendita, materie di difficile utilizzo).'},
+{id:'imm_fin',t:'Immob. finanziarie e crediti a lungo',n:'Attivo immobilizzato: partecipazioni, crediti oltre 12 mesi, risconto pluriennale relativo al maxicanone di leasing.'},
+{m:'Attivo corrente'},
+{id:'disp',t:'Rimanenze',n:'Attivo corrente: le rimanenze che si prevede di vendere o utilizzare entro 12 mesi.'},
+{id:'ld',t:'Liquidità differite (Disp. finanziarie)',n:'Attivo corrente: azionisti c/sottoscrizione, crediti a breve, ratei e risconti attivi a breve, titoli non immobilizzati.'},
+{id:'li',t:'Liquidità immediate (Disp. liquide)',n:'Attivo corrente: cassa, banca, titoli prontamente liquidabili, azionisti c/versamenti richiamati.'},
+{g:'Fonti'},
+{m:'Capitale proprio'},
+{id:'pn',t:'Patrimonio netto',n:'Senza riparto: tutto il patrimonio netto del civilistico. Con riparto: capitale, riserve (del civilistico più gli accantonamenti del riparto) e utile a nuovo; esclusi i dividendi da pagare. Le azioni proprie si sottraggono.'},
+{m:'Capitale di terzi'},
+{id:'pcons',t:'Passività consolidate (Deb. a medio/lungo)',n:'Debiti oltre 12 mesi, fondi rischi, debiti per TFR, risconto passivo relativo al contributo in conto impianti.'},
+{id:'pc',t:'Passività correnti (Deb. a breve)',n:'Debiti entro 12 mesi, quote dei debiti a lungo da rimborsare entro 12 mesi, quote a breve di fondi e debiti per TFR, ratei e risconti passivi a breve, azionisti c/dividendi.'}
+],
+K:[['a0s','ld',0],['a0r','li',0],['a1','imm_immat',0],['a2','imm_mat',0],['a3','imm_fin',0],['a3','ld',1],['a4','disp',0],['a4','imm_mat',1],['a5','ld',0],['a5','imm_fin',1],['a6','ld',0],['a6','li',1],['a7','li',0],['a8','ld',0],['a8','imm_fin',1],['pA','pn',0],['p0i','pc',1],['p1','pcons',0],['p1','pc',1],['p2','pcons',0],['p2','pc',1],['p3','pc',0],['p3','pcons',0],['p4','pc',0],['p4','pcons',1]]
+},
+va:{
+title:'Conto economico a valore aggiunto',sub:'Dal civilistico (art. 2425 c.c.) al riclassificato a valore aggiunto',
+howto:'Le righe scure sono subtotali calcolati: non ricevono frecce. Il risultato (utile o perdita) deve coincidere con la voce 21 del civilistico.',
+lTitle:'Civilistico (art. 2425 c.c.)',rTitle:'Riclassificato a valore aggiunto',
+L:null,
+R:[
+{id:'ricavi',t:'Ricavi netti di vendita',n:'Ricavi delle vendite e delle prestazioni (A1), al netto di resi, sconti e abbuoni.'},
+{id:'incr',t:'+ Incrementi di immobilizzazioni per lavori interni',n:'Costruzioni interne capitalizzate (A4).'},
+{id:'varprod',t:'+/− Variazioni delle rimanenze di prodotti finiti, semilavorati, prodotti in lavorazione, lavorazioni in corso su ordinazione',n:'Si calcolano come rimanenze finali di prodotti − esistenze iniziali di prodotti, e allo stesso modo per i lavori in corso su ordinazione (rimanenze finali − esistenze iniziali). Il loro valore coincide quindi con le voci A2 e A3 del civilistico, con lo stesso segno.'},
+{id:'altriric',t:'+ Altri ricavi e proventi della gestione caratteristica',n:'Parte caratteristica di A5: contributi in conto esercizio, quota dei contributi in conto impianti, rimborsi spese e recuperi di costi.'},
+{id:'VP',s:1,t:'Valore della produzione',n:'Subtotale (Vp): quanto ha prodotto l\'impresa nell\'esercizio, venduto o no.'},
+{m:'Costi esterni',id:'cest',side:1,n:'Costi esterni: costi per beni e servizi acquistati da terzi (materie, servizi, godimento di beni di terzi, altri costi della gestione caratteristica). Valore della produzione − costi esterni = valore aggiunto.'},
+{id:'acq',t:'− Costi netti per acquisto di materie prime, sussidiarie, di consumo e merci',n:'Voce B6, al netto di resi, sconti e abbuoni.'},
+{id:'varmat',t:'+/− Variazioni delle rimanenze di materie prime, sussidiarie, di consumo e merci',n:'Si calcolano come rimanenze finali di materie − esistenze iniziali di materie. Nel civilistico B11 sta tra i costi, che si sommano tra loro (esistenze iniziali − rimanenze finali); qui invece i costi si sottraggono dal valore della produzione. Per questo il segno della variazione è l\'opposto di quello della voce B11: un aumento delle rimanenze di materie, che nel civilistico è un B11 negativo, qui è una variazione positiva.'},
+{id:'serv',t:'− Costi per servizi',n:'Voce B7.'},
+{id:'god',t:'− Costi per godimento di beni di terzi',n:'Voce B8.'},
+{id:'altricost',t:'− Altri costi e oneri della gestione caratteristica',n:'Parte caratteristica di B14: imposte indirette e tasse, perdite su crediti.'},
+{fine:1,side:1},
+{id:'VA',s:1,t:'Valore aggiunto',n:'Subtotale (Va): ricchezza creata dall\'impresa al netto dei costi esterni. Serve a remunerare personale, finanziatori, Stato e impresa.'},
+{id:'pers',t:'− Costi del personale',n:'Voce B9.'},
+{id:'MOL',s:1,t:'Margine operativo lordo (EBITDA)',n:'Subtotale (Mol): margine prima di ammortamenti, svalutazioni e accantonamenti. Indica la capacità della gestione tipica di generare risorse.'},
+{id:'amm',t:'− Ammortamenti',n:'Ammortamenti delle immobilizzazioni immateriali e materiali (B10 a e b), insieme alle altre svalutazioni delle immobilizzazioni (B10 c).'},
+{id:'sval',t:'− Svalutazione dei crediti',n:'Svalutazione dei crediti dell\'attivo circolante e delle disponibilità liquide (B10 d).'},
+{id:'accf',t:'− Accantonamenti a fondi rischi e oneri',n:'Voci B12 e B13.'},
+{id:'RO',s:1,t:'Reddito operativo (EBIT)',n:'Subtotale (Ro): risultato della gestione caratteristica. È il numeratore del ROI.'},
+{id:'fin',t:'+/− Risultato della gestione finanziaria',n:'Proventi e oneri finanziari (C15, C16, C17, C17-bis) e rettifiche di valore di attività finanziarie (D18, D19).'},
+{id:'acc',t:'+/− Risultato della gestione accessoria',n:'Ricavi accessori di A5 (plusvalenze ordinarie, fitti attivi e canoni di locazione, canoni di affitto dell\'azienda, proventi da servizi accessori) meno costi accessori di B14 (IMU sugli immobili civili, minusvalenze ordinarie, oneri per attività collaterali).'},
+{id:'RGC',s:1,t:'Risultato della gestione corrente',n:'Subtotale: risultato di tutte le gestioni ordinarie, prima dei componenti eccezionali.'},
+{id:'ecc',t:'+/− Saldo dei componenti eccezionali',n:'Ricavi straordinari di A5 (plusvalenze da alienazione, sopravvenienze e insussistenze attive, rimborsi assicurativi, donazioni ricevute) meno costi straordinari di B14 (minusvalenze da alienazione, sopravvenienze e insussistenze passive, multe, donazioni).'},
+{id:'RAI',s:1,t:'Risultato prima delle imposte',n:'Subtotale (Rl): risultato lordo, prima delle imposte.'},
+{id:'imp',t:'Imposte dell\'esercizio',n:'Voce 20: imposte correnti, differite e anticipate.'},
+{id:'RN',s:1,t:'Utile (perdita) dell\'esercizio',n:'Risultato economico (Re): deve coincidere con la voce 21 del civilistico.'}
+],
+K:[['A1','ricavi',0],['A4','incr',0],['A2','varprod',0],['A3','varprod',0],['A5','altriric',0],['A5','acc',1],['A5','ecc',1],['B6','acq',0],['B11','varmat',0],['B7','serv',0],['B8','god',0],['B14','altricost',0],['B14','acc',1],['B14','ecc',1],['B9','pers',0],['B10','amm',0],['B10','sval',1],['B12','accf',0],['B13','accf',0],['C15','fin',0],['C16','fin',0],['C17','fin',0],['C17b','fin',0],['D18','fin',0],['D19','fin',0],['I20','imp',0],['U21','RN',0]],
+N:{A1:'Ricavi netti di vendita: prima riga del riclassificato.',A2:'Variazione delle rimanenze di prodotti finiti, semilavorati e prodotti in lavorazione (rimanenze finali − esistenze iniziali). Passa nel riclassificato con lo stesso valore e lo stesso segno.',A3:'Variazione dei lavori in corso su ordinazione (rimanenze finali − esistenze iniziali). Passa nel riclassificato con lo stesso valore e lo stesso segno, come A2.',A4:'Costruzioni interne capitalizzate: si sommano al valore della produzione, perché i costi relativi sono già compresi tra i costi B.',A5:'Va divisa in base alla gestione.\n\nCaratteristici → altri ricavi e proventi della gestione caratteristica:\n• contributi in conto esercizio\n• quota dei contributi in conto impianti\n• rimborsi spese e recuperi di costi\n\nAccessori → risultato della gestione accessoria:\n• plusvalenze ordinarie\n• fitti attivi, canoni di locazione\n• canoni di affitto dell\'azienda\n• proventi da servizi accessori\n\nStraordinari → saldo dei componenti eccezionali:\n• plusvalenze da alienazione\n• sopravvenienze e insussistenze attive\n• rimborsi assicurativi\n• donazioni ricevute',B6:'Costi netti per acquisto di materie prime, sussidiarie, di consumo e merci.',B7:'Costi per servizi: si sottraggono per arrivare al valore aggiunto.',B8:'Affitti passivi, canoni di leasing e noleggi: costi per godimento di beni di terzi.',B9:'Salari, oneri sociali, TFR: si sottraggono dal valore aggiunto per ottenere il margine operativo lordo.',B10:'Va divisa: gli ammortamenti (e le altre svalutazioni delle immobilizzazioni) vanno nella riga degli ammortamenti, la svalutazione dei crediti nella sua riga.',B11:'Nel civilistico è calcolata come esistenze iniziali − rimanenze finali di materie, perché sta tra i costi. Nel riclassificato la variazione si calcola al contrario (rimanenze finali − esistenze iniziali): stesso importo, segno opposto.',B12:'Accantonamenti per rischi: vanno negli accantonamenti a fondi rischi e oneri.',B13:'Altri accantonamenti: vanno negli accantonamenti a fondi rischi e oneri.',B14:'Va divisa in base alla gestione.\n\nCaratteristici → altri costi e oneri della gestione caratteristica:\n• imposte indirette e tasse\n• perdite su crediti\n\nAccessori → risultato della gestione accessoria:\n• imposte sugli immobili civili (IMU)\n• minusvalenze ordinarie\n• oneri per attività collaterali\n\nStraordinari → saldo dei componenti eccezionali:\n• minusvalenze da alienazione\n• sopravvenienze e insussistenze passive\n• multe\n• donazioni',C15:'Dividendi e altri proventi da partecipazioni: gestione finanziaria.',C16:'Interessi attivi e altri proventi finanziari: gestione finanziaria.',C17:'Interessi passivi e altri oneri finanziari: gestione finanziaria.',C17b:'Utili e perdite su cambi: gestione finanziaria.',D18:'Rivalutazioni di attività finanziarie: gestione finanziaria.',D19:'Svalutazioni di attività finanziarie: gestione finanziaria.',I20:'Imposte sul reddito dell\'esercizio: si sottraggono dal risultato prima delle imposte.',U21:'Il risultato coincide nei due schemi: è il controllo di quadratura.'}
+},
+cdv:{
+title:'Conto economico a ricavi e costo del venduto',sub:'Dal civilistico (art. 2425 c.c.) al riclassificato a ricavi e costo del venduto',
+howto:'I costi passano dalla natura (materie, servizi, personale…) alla destinazione (produzione, vendite, amministrazione): per dividerli servono i dati della contabilità gestionale (o industriale). Le righe scure sono subtotali calcolati. Dopo il reddito operativo lo schema è identico a quello a valore aggiunto.',
+lTitle:'Civilistico (art. 2425 c.c.)',rTitle:'Riclassificato a ricavi e costo del venduto',
+L:null,
+R:[
+{id:'ricavi',t:'Ricavi netti di vendita',n:'Ricavi delle vendite e delle prestazioni (A1), al netto di resi, sconti e abbuoni.'},
+{id:'cdv',t:'− Costo del venduto',n:'Schema di calcolo:\n+ esistenze iniziali di materie prime, sussidiarie, di consumo, di merci, di prodotti in lavorazione, di semilavorati e di prodotti finiti\n+ acquisti di materie prime, sussidiarie, di consumo e di merci\n+ costi industriali\n− rimanenze finali di materie prime, sussidiarie, di consumo, di merci, di prodotti in lavorazione, di semilavorati e di prodotti finiti\n− costi patrimonializzati per lavori interni\n= costo del venduto\n\nTutte le esistenze iniziali (materie, merci e prodotti) entrano con segno positivo, tutte le rimanenze finali con segno negativo.\n\nCome calcolarlo dal conto economico civilistico\nIl CE civilistico non riporta esistenze iniziali e rimanenze finali, ma solo le loro variazioni:\n• B11 = esistenze iniziali − rimanenze finali di materie e merci: si somma così com\'è\n• A2 e A3 = rimanenze finali − esistenze iniziali di prodotti e lavori in corso: si sottraggono (segno opposto)\n\nCosto del venduto = B6 + B11 − A2 − A3 + costi industriali − A4\n\nCosti industriali = la quota riferita alla produzione di:\n• B7 costi per servizi\n• B8 costi per godimento di beni di terzi\n• B9 costi del personale\n• B10 ammortamenti e svalutazione dei crediti\n• B12 accantonamenti per rischi\n• B13 altri accantonamenti\n• B14 oneri diversi di gestione (solo quelli caratteristici)\nIl resto di queste voci va nei costi commerciali o di amministrazione.'},
+{id:'MLI',s:1,t:'Margine lordo industriale',n:'Subtotale (Ml): ricavi netti di vendita − costo del venduto. Mostra il risultato legato strettamente all\'attività di produzione e di vendita.\n\nDa qui al reddito operativo si sottraggono i costi commerciali e di amministrazione, cioè la parte non industriale delle voci B7, B8, B9, B10, B12, B13 e B14 caratteristici, e si sommano gli altri ricavi e proventi della gestione caratteristica.'},
+{id:'comm',t:'− Costi commerciali',n:'Costi dell\'area vendite e distribuzione. Sono la quota commerciale (non industriale) di:\n• B7 costi per servizi\n• B8 costi per godimento di beni di terzi\n• B9 costi del personale\n• B10 ammortamenti e svalutazione dei crediti\n• B12 accantonamenti per rischi\n• B13 altri accantonamenti\n• B14 oneri diversi di gestione (solo quelli caratteristici)\n\nPer esempio: personale commerciale, provvigioni, pubblicità, trasporti di vendita, ammortamenti dei beni usati per vendere, svalutazione e perdite su crediti, accantonamento al fondo garanzia prodotti.'},
+{id:'amm',t:'− Costi di amministrazione',n:'Costi dell\'area amministrativa e generale. Sono la quota amministrativa (non industriale) di:\n• B7 costi per servizi\n• B8 costi per godimento di beni di terzi\n• B9 costi del personale\n• B10 ammortamenti e svalutazione dei crediti\n• B12 accantonamenti per rischi\n• B13 altri accantonamenti\n• B14 oneri diversi di gestione (solo quelli caratteristici)\n\nPer esempio: personale degli uffici, consulenze, utenze e affitti degli uffici, ammortamenti dei beni d\'ufficio, imposte indirette e tasse.'},
+{id:'altriric',t:'+ Altri ricavi e proventi della gestione caratteristica',n:'Sono i ricavi caratteristici di A5 non industriali, cioè riferiti all\'area commerciale e all\'area amministrativa (non alla produzione):\n• contributi in conto esercizio\n• quota dei contributi in conto impianti\n• rimborsi spese e recuperi di costi\n\nPer questo si sommano dopo i costi commerciali e di amministrazione, per arrivare al reddito operativo.'},
+{id:'RO',s:1,t:'Reddito operativo (EBIT)',n:'Subtotale (Ro): risultato della gestione caratteristica. Coincide con quello dello schema a valore aggiunto: cambia solo il percorso per arrivarci.'},
+{id:'fin',t:'+/− Risultato della gestione finanziaria',n:'Proventi e oneri finanziari (C15, C16, C17, C17-bis) e rettifiche di valore di attività finanziarie (D18, D19).'},
+{id:'acc',t:'+/− Risultato della gestione accessoria',n:'Ricavi accessori di A5 (plusvalenze ordinarie, fitti attivi e canoni di locazione, canoni di affitto dell\'azienda, proventi da servizi accessori) meno costi accessori di B14 (IMU sugli immobili civili, minusvalenze ordinarie, oneri per attività collaterali).'},
+{id:'RGC',s:1,t:'Risultato economico della gestione corrente',n:'Subtotale: risultato di tutte le gestioni ordinarie, prima dei componenti eccezionali.'},
+{id:'ecc',t:'+/− Saldo dei componenti eccezionali',n:'Ricavi straordinari di A5 (plusvalenze da alienazione, sopravvenienze e insussistenze attive, rimborsi assicurativi, donazioni ricevute) meno costi straordinari di B14 (minusvalenze da alienazione, sopravvenienze e insussistenze passive, multe, donazioni).'},
+{id:'RAI',s:1,t:'Risultato prima delle imposte',n:'Subtotale (Rl): risultato lordo, prima delle imposte.'},
+{id:'imp',t:'− Imposte dell\'esercizio',n:'Voce 20: imposte correnti, differite e anticipate.'},
+{id:'RN',s:1,t:'Utile (perdita) dell\'esercizio',n:'Risultato economico (Re): deve coincidere con la voce 21 del civilistico.'}
+],
+K:[['A1','ricavi',0],['A2','cdv',0],['A3','cdv',0],['A4','cdv',0],['A5','altriric',0],['A5','acc',1],['A5','ecc',1],
+['B6','cdv',0],['B11','cdv',0],
+['B7','cdv',1],['B7','comm',1],['B7','amm',1],
+['B8','cdv',1],['B8','comm',1],['B8','amm',1],
+['B9','cdv',1],['B9','comm',1],['B9','amm',1],
+['B10','cdv',1],['B10','comm',1],['B10','amm',1],
+['B12','cdv',1],['B12','comm',1],['B12','amm',1],
+['B13','cdv',1],['B13','comm',1],['B13','amm',1],
+['B14','cdv',1],['B14','comm',1],['B14','amm',1],['B14','acc',1],['B14','ecc',1],
+['C15','fin',0],['C16','fin',0],['C17','fin',0],['C17b','fin',0],['D18','fin',0],['D19','fin',0],['I20','imp',0],['U21','RN',0]],
+N:{A1:'Ricavi netti di vendita: prima riga del riclassificato.',
+A2:'Entra nel costo del venduto, non nei ricavi. Nel costo del venduto si sommano le esistenze iniziali e si sottraggono le rimanenze finali di prodotti: è il contrario di A2 (rimanenze finali − esistenze iniziali). Quindi A2 entra nel costo del venduto con il segno opposto: un aumento delle rimanenze di prodotti riduce il costo del venduto.',
+A3:'Si tratta come A2: la variazione dei lavori in corso su ordinazione entra nel costo del venduto con il segno opposto.',
+A4:'Costi patrimonializzati per lavori interni: si sottraggono nel calcolo del costo del venduto, perché quei costi hanno prodotto un\'immobilizzazione e non beni venduti.',
+A5:'Va divisa in base alla gestione.\n\nCaratteristici non industriali (area commerciale e amministrativa) → altri ricavi e proventi della gestione caratteristica:\n• contributi in conto esercizio\n• quota dei contributi in conto impianti\n• rimborsi spese e recuperi di costi\n\nAccessori → risultato della gestione accessoria:\n• plusvalenze ordinarie\n• fitti attivi, canoni di locazione\n• canoni di affitto dell\'azienda\n• proventi da servizi accessori\n\nStraordinari → saldo dei componenti eccezionali:\n• plusvalenze da alienazione\n• sopravvenienze e insussistenze attive\n• rimborsi assicurativi\n• donazioni ricevute',
+B6:'Acquisti di materie prime, sussidiarie, di consumo e di merci: entrano interamente nel costo del venduto.',
+B7:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Per esempio: energia e manutenzioni di fabbrica nel costo del venduto; trasporti di vendita, pubblicità e provvigioni nei costi commerciali; consulenze e utenze degli uffici nei costi di amministrazione.',
+B8:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Per esempio: affitto del capannone nel costo del venduto; del negozio o dei punti vendita nei costi commerciali; degli uffici nei costi di amministrazione.',
+B9:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Per esempio: operai e capi reparto nel costo del venduto; venditori nei costi commerciali; impiegati amministrativi nei costi di amministrazione.',
+B10:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Vale sia per gli ammortamenti sia per la svalutazione dei crediti. Per esempio: ammortamenti di impianti e macchinari nel costo del venduto; degli automezzi dei venditori nei costi commerciali; dei mobili e delle macchine d\'ufficio nei costi di amministrazione.',
+B11:'Variazione delle rimanenze di materie e merci (esistenze iniziali − rimanenze finali). Entra nel costo del venduto con lo stesso segno del civilistico: anche qui le esistenze iniziali si sommano e le rimanenze finali si sottraggono.',
+B12:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Per esempio: accantonamenti riferiti alla produzione nel costo del venduto; accantonamento al fondo garanzia prodotti nei costi commerciali; accantonamenti per cause legali o generali nei costi di amministrazione.',
+B13:'Solo la quota industriale (riferita alla produzione) va nel costo del venduto. Il resto va nei costi commerciali o di amministrazione secondo la destinazione (per esempio le manutenzioni cicliche degli impianti nel costo del venduto).',
+B14:'Va divisa in base alla gestione.\n\nCaratteristici → la quota industriale nel costo del venduto, il resto nei costi di amministrazione o commerciali:\n• imposte indirette e tasse\n• perdite su crediti\n\nAccessori → risultato della gestione accessoria:\n• imposte sugli immobili civili (IMU)\n• minusvalenze ordinarie\n• oneri per attività collaterali\n\nStraordinari → saldo dei componenti eccezionali:\n• minusvalenze da alienazione\n• sopravvenienze e insussistenze passive\n• multe\n• donazioni',
+C15:'Dividendi e altri proventi da partecipazioni: gestione finanziaria.',C16:'Interessi attivi e altri proventi finanziari: gestione finanziaria.',C17:'Interessi passivi e altri oneri finanziari: gestione finanziaria.',C17b:'Utili e perdite su cambi: gestione finanziaria.',D18:'Rivalutazioni di attività finanziarie: gestione finanziaria.',D19:'Svalutazioni di attività finanziarie: gestione finanziaria.',I20:'Imposte sul reddito dell\'esercizio: si sottraggono dal risultato prima delle imposte.',U21:'Deve coincidere con il risultato del riclassificato: è il controllo di quadratura.'}
+}
+};
+const CE=[{g:'A) Valore della produzione'},{id:'A1',t:'A1) Ricavi vendite e prestazioni'},{id:'A2',t:'A2) Var. rimanenze prodotti'},{id:'A3',t:'A3) Var. lavori in corso su ordin.'},{id:'A4',t:'A4) Incrementi immob. lavori interni'},{id:'A5',t:'A5) Altri ricavi e proventi'},{g:'B) Costi della produzione'},{id:'B6',t:'B6) Materie prime e merci'},{id:'B7',t:'B7) Servizi'},{id:'B8',t:'B8) Godimento beni di terzi'},{id:'B9',t:'B9) Personale'},{id:'B10',t:'B10) Ammortamenti e svalutazioni'},{id:'B11',t:'B11) Var. rimanenze materie'},{id:'B12',t:'B12) Accantonamenti per rischi'},{id:'B13',t:'B13) Altri accantonamenti'},{id:'B14',t:'B14) Oneri diversi di gestione'},{g:'C) Proventi e oneri finanziari'},{id:'C15',t:'C15) Proventi da partecipazioni'},{id:'C16',t:'C16) Altri proventi finanziari'},{id:'C17',t:'C17) Interessi e oneri finanziari'},{id:'C17b',t:'C17-bis) Utili e perdite su cambi'},{g:'D) Rettifiche di valore att. finanziarie'},{id:'D18',t:'D18) Rivalutazioni'},{id:'D19',t:'D19) Svalutazioni'},{g:'Risultato'},{id:'I20',t:'20) Imposte sul reddito'},{id:'U21',t:'21) Utile (perdita) d\'esercizio'}];
+for(const k of ['va','cdv'])S[k].L=CE.map(o=>o.g?o:{...o,n:S[k].N[o.id]});
+
+const NS='http://www.w3.org/2000/svg',H=24,sv=document.getElementById('sv');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur,pos,paths,byId;
+
+function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+let mtx;
+function tw(t,bold){if(!mtx||!mtx.isConnected){mtx=el('text',{x:-999,y:-999});sv.append(mtx)}
+ mtx.style.fontSize='12px';mtx.style.fontWeight=bold?'700':'400';mtx.textContent=t;return mtx.getComputedTextLength()}
+function wrap(t,w,bold){const m=w-20,out=[];let l='';
+ t.split(' ').forEach(wd=>{const n=l?l+' '+wd:wd;if(l&&tw(n,bold)>m){out.push(l);l=wd}else l=n});out.push(l);return out}
+function bh(o,w,cls){return H+(wrap(o.t,w,cls!=='s').length-1)*15}
+function box(o,x,y,w,cls){
+ const ls=wrap(o.t,w,cls!=='s'),h=H+(ls.length-1)*15;
+ pos[o.id]={x,y,w,h};
+ const g=el('g',{class:'bx '+cls,tabindex:0,role:'button','aria-label':o.t});g.dataset.id=o.id;
+ const tx=el('text',{'dominant-baseline':'central'});
+ ls.forEach((l,i)=>tx.append(el('tspan',{x:x+10,y:y+12+i*15},l)));
+ g.append(el('rect',{x,y,width:w,height:h,rx:5}),tx);
+ g.onclick=()=>sel(o.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(o.id)}};
+ return g;
+}
+
+function drawSP(c){
+ const bx=el('g',{}),ar=el('g',{}),mg=el('g',{});
+ const XL=50,XR=630,W=270;
+ const side={},idx={},cnt={L:0,R:0};
+ const lay=(list,y0,leftName,cls)=>{
+  const col={L:{y:y0,m:null},R:{y:y0,m:null}};let rl='L';
+  const closeM=C=>{if(!C.m)return;const x=(C.m.s==='L'?XL:XR-W)-6,o=C.m.o;
+   const r=el('rect',{class:'mc',x,y:C.m.y-4,width:W+12,height:C.y-C.m.y+4,rx:8}),t=el('text',{class:'mt',x:x+10,y:C.m.y+12},C.m.t);
+   if(o.id){const g=el('g',{class:'bx mcb',tabindex:0,role:'button','aria-label':o.m});g.dataset.id=o.id;g.append(r,t);
+    g.onclick=e=>{if(e.target===r||e.target===t)sel(o.id)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(o.id)}};
+    mg.append(g);pos[o.id]={x,y:C.m.y-4,w:W+12};side[o.id]=C.m.s;if(cls==='s')idx[o.id]=cnt[C.m.s]++}
+   else mg.append(r,t);C.y+=14;C.m=null};
+  list.forEach(o=>{
+   if(o.g){closeM(col[rl]);rl=o.g===leftName?'L':'R';return}
+   const C=col[rl];
+   if(o.fine){closeM(C);return}
+   if(o.m){closeM(C);C.m={y:C.y,t:o.m,s:rl,o};C.y+=24;return}
+   side[o.id]=rl;if(cls==='s')idx[o.id]=cnt[rl]++;
+   const b=box(o,rl==='L'?XL:XR-W,C.y,W,cls);bx.append(b);C.y+=pos[o.id].h+6});
+  closeM(col.L);closeM(col.R);
+  return Math.max(col.L.y,col.R.y);
+ };
+ const top=lay(c.L,56,'Attivo','s');
+ const t2=top+54;
+ const bot=lay(c.R,t2+38,'Impieghi','d');
+ sv.append(el('text',{class:'h',x:340,y:20,'text-anchor':'middle'},c.lTitle),
+  el('text',{class:'m',x:185,y:44,'text-anchor':'middle'},'Attivo'),el('text',{class:'m',x:495,y:44,'text-anchor':'middle'},'Passivo'),
+  el('line',{x1:340,y1:34,x2:340,y2:top-10,stroke:'var(--line)'}),
+  el('text',{class:'h',x:340,y:t2,'text-anchor':'middle'},c.rTitle),
+  el('text',{class:'m',x:185,y:t2+24,'text-anchor':'middle'},'Impieghi'),el('text',{class:'m',x:495,y:t2+24,'text-anchor':'middle'},'Fonti'),
+  el('line',{x1:340,y1:t2+14,x2:340,y2:bot-10,stroke:'var(--line)'}),mg,ar,bx);
+ sv.setAttribute('viewBox',`0 0 680 ${bot+6}`);
+ c.K.forEach(([s,d,p])=>{const a=pos[s],b=pos[d],y1=a.y+(a.h||H)/2,y2=b.y+(b.h||H)/2;let dd;
+  if(side[s]==='L'&&side[d]==='L'){const gx=40-idx[s]*3.6;dd=`M${XL} ${y1}H${gx}V${y2}H${XL-2}`}
+  else if(side[s]==='R'&&side[d]==='R'){const gx=638+idx[s]*2.6;dd=`M${XR} ${y1}H${gx}V${y2}H${XR+2}`}
+  else dd=`M${XL+W} ${y1}H340V${y2}H${XR-W-2}`;
+  ar.append(path(dd,s,d,p))});
+}
+function drawCE(c){
+ const bx=el('g',{}),ar=el('g',{});
+ const XL=10,WL=268,XR=384,WR=286;
+ sv.append(el('text',{class:'h',x:XL+WL/2,y:18,'text-anchor':'middle'},c.lTitle),el('text',{class:'h',x:XR+WR/2,y:18,'text-anchor':'middle'},c.rTitle),ar,bx);
+ let y=32;
+ c.L.forEach(o=>{if(o.g){bx.append(el('text',{class:'g',x:XL,y:y+14},o.g));y+=22}else{bx.append(box(o,XL,y,WL,'s'));y+=27}});
+ const rows=c.R.filter(o=>o.id&&!o.m),hs=rows.map(o=>bh(o,WR,o.s?'t':'d')),tot=hs.reduce((a,b)=>a+b,0);
+ const nGrp=c.R.filter(o=>o.m).length;
+ const gap=Math.max(4,(y-32-tot-5-nGrp*8)/(rows.length-1));let yr=32,gs=null,i=0;
+ const mg=el('g',{});sv.insertBefore(mg,ar);
+ c.R.forEach(o=>{
+  if(o.m){gs={o,y:yr};yr+=4;return}
+  if(o.fine){if(gs){const y0=gs.y-4,y1=yr-gap+4,bxr=XR+WR+10,mid=(y0+y1)/2;
+    mg.append(el('rect',{class:'mc',x:XR-5,y:y0,width:WR+10,height:y1-y0,rx:8}));
+    const g=el('g',{class:'bx side',tabindex:0,role:'button','aria-label':gs.o.m});g.dataset.id=gs.o.id;
+    g.append(el('path',{d:`M${bxr} ${y0+2}h8V${y1-2}h-8M${bxr+8} ${mid}h6`,class:'brk'}),el('text',{class:'mt',x:bxr+18,y:mid,'dominant-baseline':'central'},gs.o.m));
+    g.onclick=()=>sel(gs.o.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(g.dataset.id)}};
+    const id=gs.o.id;g.onclick=()=>sel(id);mg.append(g);yr+=4;gs=null}return}
+  bx.append(box(o,XR,Math.round(yr),WR,o.s?'t':'d'));yr+=hs[i++]+gap});
+ y=Math.max(y,yr);
+ sv.setAttribute('viewBox',`0 0 ${nGrp?790:680} ${y+14}`);
+ c.K.forEach(([s,d,p])=>{const a=pos[s],b=pos[d],x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x-2,y2=b.y+b.h/2;
+  ar.append(path(`M${x1} ${y1}C${x1+62} ${y1},${x2-62} ${y2},${x2} ${y2}`,s,d,p))});
+}
+function path(d,s,t,p){const e=el('path',{d,class:'ar'+(p?' p':''),'marker-end':'url(#ah)'});e.dataset.s=s;e.dataset.d=t;e.dataset.p=p;paths.push(e);return e}
+
+function sel(id){
+ const o=byId[id],c=S[cur];
+ sv.querySelectorAll('.bx').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+ const rel=[];
+ const gp=o.grp;
+ paths.forEach(e=>{const hit=e.dataset.s===id||e.dataset.d===id||(gp&&e.dataset.s===gp);e.classList.remove('hm','hp','dim');
+  if(hit){e.classList.add(e.dataset.p==='1'?'hp':'hm');rel.push([e.dataset.d===id?e.dataset.s:e.dataset.d,e.dataset.p==='1'])}else e.classList.add('dim')});
+ const isSrc=c.L.some(x=>x.id===id)||c.L.some(x=>x.id&&x.id===gp);
+ document.getElementById('card').innerHTML=`<p class="k">${isSrc?esc(c.lTitle):esc(c.rTitle)}</p><h2>${esc(o.t||o.m)}</h2><p>${esc(o.n)}</p>`+
+  (rel.length?`<p class="k" style="margin-top:14px">${isSrc?'Va in':'Riceve da'}</p><ul class="dest">${rel.map(([r,p])=>`<li><i class="sw${p?' p':''}"></i>${esc((byId[r].t||byId[r].m))}</li>`).join('')}</ul>`:'');
+}
+
+function render(key){
+ cur=key;const c=S[key];pos={};paths=[];byId={};
+ [...c.L,...c.R].forEach(o=>{if(o.id)byId[o.id]=o});
+ while(sv.firstChild)sv.removeChild(sv.firstChild);sv.append(el('defs',{}));
+ const m=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+ m.append(el('path',{d:'M2 1L8 5L2 9',fill:'none',stroke:'context-stroke','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round'}));
+ sv.firstChild.append(m);
+ sv.setAttribute('aria-label',c.sub);
+ key==='sp'?drawSP(c):drawCE(c);
+ document.getElementById('card').innerHTML=`<p class="k">${esc(c.sub)}</p><h2>Clicca una voce</h2><p>Le frecce mostrano dove va ogni voce del civilistico, oppure da dove arrivano le voci del riclassificato.</p>`;
+ document.getElementById('howto').textContent=c.howto;
+ document.getElementById('ntitle').textContent='Tutte le note: '+c.title.toLowerCase();
+ document.getElementById('nsub').textContent=c.sub+'.';
+ const list=(arr,other)=>{let h='';arr.forEach(o=>{if(o.side){if(o.m)h+=`<dt>${esc(o.m)} (gruppo)</dt><dd>${esc(o.n)}</dd>`;return}if(o.fine){h+='</dl><h3>Altre voci</h3><dl>';return}if(o.g||o.m){h+=`</dl><h3>${esc(o.g||o.m)}</h3>`+(o.n?`<p class="gn">${esc(o.n)}</p>`:'')+'<dl>';return}
+   const to=c.K.filter(k=>k[0]===o.id||k[1]===o.id||(o.grp&&k[0]===o.grp)).map(k=>(byId[other?k[0]:k[1]].t||byId[other?k[0]:k[1]].m)+(k[2]?' (quota)':''));
+   h+=`<dt>${esc(o.t)}</dt><dd>${esc(o.n)}${to.length?`<small>${other?'Riceve da':'Va in'}: ${esc(to.join(', '))}</small>`:''}</dd>`});return h};
+ const lh=c.L[0].g?'':`<h3>${esc(c.lTitle)}</h3>`;
+ document.getElementById('cols').innerHTML=`<div>${lh}<dl>${list(c.L,false)}</dl></div><div><h3>${esc(c.rTitle)}</h3><dl>${list(c.R.filter(o=>!o.g),true)}</dl></div>`;
+ document.querySelectorAll('#tabs a').forEach(a=>{if((location.hash||'#sp')===a.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+{const n=document.getElementById('nojs');if(n)n.remove();}
+const MAP={'#sp':'sp','#ce-valore-aggiunto':'va','#ce-costo-del-venduto':'cdv'};
+const route=()=>render(MAP[location.hash]||'sp');
+addEventListener('hashchange',route);route();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(route);
+
+document.getElementById('copy').onclick=async e=>{
+ const c=S[cur];let t=c.title.toUpperCase()+'\n'+c.sub+'\n\n';
+ [...c.L,...c.R].forEach(o=>{if(o.fine)return;t+=(o.g||o.m)?`\n${o.g||o.m}\n`:`- ${o.t}: ${o.n}\n`});
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Note copiate'}catch{e.target.textContent='Copia non riuscita'}
+ setTimeout(()=>e.target.textContent='Copia le note come testo',2000);
+};
+}
+</script>
+</body>
+</html>
